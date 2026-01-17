@@ -10,6 +10,11 @@ interface ChatMessageProps {
 export function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === 'user';
 
+  const time = new Date(message.timestamp).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
   return (
     <div
       className={cn(
@@ -26,13 +31,21 @@ export function ChatMessage({ message }: ChatMessageProps) {
       )}
       <div
         className={cn(
-          'max-w-[75%] whitespace-pre-wrap rounded-lg p-3 shadow-sm',
+          'flex flex-col max-w-[75%] rounded-lg px-3 py-2 shadow-sm',
           isUser
             ? 'bg-primary text-primary-foreground'
             : 'bg-card text-card-foreground'
         )}
       >
-        <p className="text-sm">{message.content}</p>
+        <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+        <span
+          className={cn(
+            'text-xs mt-1 self-end',
+            isUser ? 'text-primary-foreground/80' : 'text-muted-foreground'
+          )}
+        >
+          {time}
+        </span>
       </div>
       {isUser && (
         <Avatar className="h-8 w-8">
